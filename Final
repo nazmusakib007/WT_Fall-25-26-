@@ -1,0 +1,156 @@
+<?php
+$nameErr = $emailErr = $dobErr = $genderErr = $degreeErr = $bloodErr = "";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    /* NAME */
+    if (isset($_POST["submit_name"])) {
+        if (empty($_POST["name"])) {
+            $nameErr = "Name is required";
+        } else {
+            $name = trim($_POST["name"]);
+            if (!preg_match("/^[A-Za-z][A-Za-z.\- ]+$/", $name)) {
+                $nameErr = "Invalid name format";
+            } elseif (str_word_count($name) < 2) {
+                $nameErr = "At least two words required";
+            }
+        }
+    }
+
+    /* EMAIL */
+    if (isset($_POST["submit_email"])) {
+        if (empty($_POST["email"])) {
+            $emailErr = "Email is required";
+        } else {
+            if (!filter_var($_POST["email"], FILTER_VALIDATE_EMAIL)) {
+                $emailErr = "Invalid email format";
+            }
+        }
+    }
+
+    /* DOB */
+    if (isset($_POST["submit_dob"])) {
+        $day = $_POST["day"];
+        $month = $_POST["month"];
+        $year = $_POST["year"];
+
+        if (empty($day) || empty($month) || empty($year)) {
+            $dobErr = "Date of Birth required";
+        } elseif ($day < 1 || $day > 31 || $month < 1 || $month > 12 || $year < 1953 || $year > 1998) {
+            $dobErr = "Invalid Date of Birth";
+        }
+    }
+
+    /* GENDER */
+    if (isset($_POST["submit_gender"])) {
+        if (empty($_POST["gender"])) {
+            $genderErr = "Select a gender";
+        }
+    }
+
+    /* DEGREE */
+    if (isset($_POST["submit_degree"])) {
+        if (empty($_POST["degree"]) || count($_POST["degree"]) < 2) {
+            $degreeErr = "Select at least two degrees";
+        }
+    }
+
+    /* BLOOD GROUP */
+    if (isset($_POST["submit_blood"])) {
+        if (empty($_POST["blood"])) {
+            $bloodErr = "Select blood group";
+        }
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PHP Form Validation</title>
+    <style>
+        fieldset { width: 350px; margin-bottom: 15px; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+
+<!-- NAME -->
+<form method="post">
+<fieldset>
+    <legend><b>NAME</b></legend>
+    <input type="text" name="name">
+    <span class="error">* <?= $nameErr ?></span><br><br>
+    <input type="submit" name="submit_name" value="Submit">
+</fieldset>
+</form>
+
+<!-- EMAIL -->
+<form method="post">
+<fieldset>
+    <legend><b>EMAIL</b></legend>
+    <input type="text" name="email">
+    <span class="error">* <?= $emailErr ?></span><br><br>
+    <input type="submit" name="submit_email" value="Submit">
+</fieldset>
+</form>
+
+<!-- DATE OF BIRTH -->
+<form method="post">
+<fieldset>
+    <legend><b>DATE OF BIRTH</b></legend>
+    DD <input type="number" name="day" style="width:50px;">
+    MM <input type="number" name="month" style="width:50px;">
+    YYYY <input type="number" name="year" style="width:70px;">
+    <br>
+    <span class="error">* <?= $dobErr ?></span><br><br>
+    <input type="submit" name="submit_dob" value="Submit">
+</fieldset>
+</form>
+
+<!-- GENDER -->
+<form method="post">
+<fieldset>
+    <legend><b>GENDER</b></legend>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <input type="radio" name="gender" value="Other"> Other
+    <br>
+    <span class="error">* <?= $genderErr ?></span><br><br>
+    <input type="submit" name="submit_gender" value="Submit">
+</fieldset>
+</form>
+
+<!-- DEGREE -->
+<form method="post">
+<fieldset>
+    <legend><b>DEGREE</b></legend>
+    <input type="checkbox" name="degree[]" value="SSC"> SSC
+    <input type="checkbox" name="degree[]" value="HSC"> HSC
+    <input type="checkbox" name="degree[]" value="BSc"> BSc
+    <input type="checkbox" name="degree[]" value="MSc"> MSc
+    <br>
+    <span class="error">* <?= $degreeErr ?></span><br><br>
+    <input type="submit" name="submit_degree" value="Submit">
+</fieldset>
+</form>
+
+<!-- BLOOD GROUP -->
+<form method="post">
+<fieldset>
+    <legend><b>BLOOD GROUP</b></legend>
+    <select name="blood">
+        <option value="">--Select--</option>
+        <option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option>
+        <option>O+</option><option>O-</option>
+        <option>AB+</option><option>AB-</option>
+    </select>
+    <br>
+    <span class="error">* <?= $bloodErr ?></span><br><br>
+    <input type="submit" name="submit_blood" value="Submit">
+</fieldset>
+</form>
+
+</body>
+</html>
